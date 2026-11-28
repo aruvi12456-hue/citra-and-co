@@ -1,229 +1,235 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Citra &amp; Co.| Sunlit Objects</title>
-    <link rel="stylesheet" href="citra-and-co/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Citra &amp; Co. | Sunlit Objects</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="page" id="home">
-        <!-- header and page title -->
-         <header>
-            <div class="top bar">
-                <a class="brand" href="#home">
-                    <b>C&amp;</b>
-                    <span>Citra</span><br>&amp; Co.</span>
-                </a>
-                <nav aria-label="Main navigation">
-                    <a href="#home">HOME</a>
-                    <a href="#shop">SHOP</a>
-                    <a href="#collection">COLLECTION</a>
-                    <a href="#jounal">JOURNAL</a>
-                    <a href="#studio">STUDIO</a>
-                    <a href="#about">ABOUT</a>
-                    <a href="#contact">CONTACT</a>
-                </nav>
-                <div class="account">
-                    <a href="#Sign-in">Sign in</a> 
-                    <a class="pill" href="#bag">&bull;Bag (2)</a>
-                </div>
+<div class="page" id="home">
+  <!-- 1. Header and page title -->
+  <header>
+    <div class="topbar">
+      <a class="brand" href="#home">
+        <b>C&amp;</b>
+        <span>Citra<br>&amp; Co.</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#collections">Collections</a>
+        <a href="#journal">Journal</a>
+        <a href="#studio">Studio</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="account">
+        <a href="#sign-in">Sign in</a>
+        <a class="pill" href="#bag">&bull; Bag (2)</a>
+    </div>
+</div>
+    <h1>Sunlit objects &amp; elements<br><em>for calm homes</em></h1>
+</header>
+  <main>
+    <!-- 2. Signature collection -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p>Handmade ceramics, dried botanicals and warm citrus tones — curated pieces that bring the slow glow of a late afternoon into every room.</p>
+        <p class="label">New season · Autumn edit 2026</p>
+        <h2>Our signature collection</h2>
+        <small>
+            <span class="dots" aria-hidden="true">&bull;&bull;&bull;</span>
+             3 finishes
+        </small>
+        <p>Each vessel is thrown by hand in small batches, glazed in soft mineral whites and peach clay. Pair them with seasonal stems for an effortless still life.</p>
+        <a class="button" href="#shop">Shop now</a>
+      </div>
+      <img src="image/hero.webp" alt="White and peach ceramic vases with leafy stems and fresh oranges">
+    </section>
+
+    <!-- 3. Statistics and testimonial -->
+    <section class="stats-bar" aria-label="Studio in numbers and customer review">
+      <dl class="stats">
+        <div>
+            <dt>Happy homes</dt>
+            <dd>12k+</dd>
+        </div>
+        <div>
+            <dt>Handmade pieces</dt>
+            <dd>340</dd>
+        </div>
+    </dl>
+      <blockquote>
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <div>
+            “The peach vase changed the whole mood of our living room. It feels like golden hour all day long.”
+            <cite>— Amara L., Colombo</cite>
+        </div>
+        <span class="arrows" aria-hidden="true">&larr;&rarr;</span>
+    </blockquote>
+    </section>
+
+    <!-- 4. Collections -->
+    <section class="collections" id="collections" aria-label="Collections">
+      <img class="citrus" src="image/citrus.webp" alt="Arrangement of orange slices">
+      <article class="rituals">
+        <h2>Small rituals</h2>
+        <p>Tableware, candles and trinket dishes for slow mornings.</p>
+        <div class="items">
+            <img src="image/rituals.webp" alt="Cup, dish and candle">
+        </div>
+        <span class="dots" aria-hidden="true">○ ● ○</span>
+      </article>
+      <article class="fresh">
+        <h2>Fresh picks</h2>
+        <img src="image/orange.webp" alt="A ripe orange with a green leaf">
+        <span class="arrows" aria-hidden="true">&larr; &rarr;</span>
+    </article>
+    </section>
+    <!-- 5. Studio values -->
+    <section class="features" id="about">
+      <div>
+        <h2>Crafted slowly, <em>delivered warmly</em></h2>
+        <p>Every order is wrapped in recycled paper and dried orange peel — a small, fragrant hello from our studio.</p>
+        <i>Since 2019 · Kandy</i>
+    </div>
+      <article>
+        <h3>Free shipping</h3>
+        <strong>$0</strong>
+        <small>Orders over $80</small>
+    </article>
+      <article>
+        <h3>Handmade</h3>
+        <strong>100%</strong>
+        <small>Small-batch ceramics</small>
+    </article>
+      <article>
+        <h3>Easy returns</h3>
+        <strong>30d</strong>
+        <small>No questions asked</small>
+    </article>
+    </section>
+    <!-- 6. Shop and featured product -->
+    <section class="shop" id="shop" aria-label="Shop the collection">
+      <figure>
+        <figcaption>New</figcaption>
+        <img src="image/bowl.webp" alt="Ceramic bowl filled with oranges">
+    </figure>
+      <figure>
+        <figcaption>$32</figcaption>
+        <img src="image/stems.webp" alt="Small studio vessels with dried stems">
+    </figure>
+      <article class="product">
+        <div>
+            <div class="product-label">
+                <span>Studio pick</span>
+                <span>★ 4.9</span>
             </div>
-            <h1>Sunlit Objects &amp; elements<br> <em>for calm homes</em></h1>
-         </header>
-         <main>
-            <!-- Signature Collection -->
-             <section class="hero">
-                <div class="hero-copy">
-                    <p>Handmade ceramics, dried botanicals and warm citrus tones — curated pieces that bring the slow glow of a late afternoon into every room.</p>
-                    <p class="label">New season &bull; Autumn edit 2026</p>
-                    <h2>OUR SIGNATURE COLLECTION</h2>
-                    <small><span class="dots" aria-hidden="true">&bull;&bull;&bull; </span> 3 finishes</small>
-                    <p>Each vessel is thrown by hand in small batches, glazed in soft mineral whites and peach clay. Pair them with seasonal stems for an effortless still life.</p>
-                    <a class="button" href="#Shop">Shop now</a>
-                </div>
-                     <img src="image/hero.webp" alt="White and peach ceramic vases with leafy stems and fresh oranges">
-             </section>
-             <!-- Statistics and testimonial -->
-              <section class="stats-bar" aria-label="Studio in numbers and customer review">
-                <dl class="stats">
-                    <div>
-                        <dt>Happy Homes</dt>
-                        <dd>12k+</dd>
-                    </div>
-                    <div>
-                        <dt>Handmade pieces</dt>
-                        <dd>340</dd>
-                    </div>
-                </dl>
-                <blockquote>
-                    <span class="quote-mark" aria-hidden="true">“</span>
-                    <div>
-                        “The peach vase changed the whole mood of our living room. It feels like golden hour all day long.”
-                        <cite>— Amara L., Colombo</cite>
-                    </div>
-                    <span class="arrows" aria-hidden="true">&larr;&rarr;</span>
-                </blockquote>
-              </section>
-              <!-- Collections -->
-               <section class="Collection" id="Collection" aria-label="Collection">
-                <img class="citrus" src="image/citrus.webp" alt="Arrangement of orange slices">
-                <article class="rituals">
-                    <h2>Small rituals</h2>
-                    <p>Tableware, candles and trinket dishes for slow mornings.</p> 
-                    <div class="items">
-                        <img src="image/rituals.webp" alt="Cup, dish and candle">
-                    </div>
-                    <span class="dots" aria-hidden="true">&#9675; &#9679; &#9675;</span>
-                </article>
-                <article class="fresh">
-                    <h2>Fresh picks</h2>
-                    <img src="image/orange.webp" alt="A ripe orange with a green leaf">
-                    <span class="arrows" aria-hidden="true">&larr;  &rarr;</span>
-                </article>
-               </section>
-               <!-- Studio values -->
-                <section class="features" id="about">
-                    <div>
-                        <h2>Crafted slowly, <em>delivered warmly</em></h2>
-                        <p>Every order is wrapped in recycled paper and dried orange peel — a small, fragrant hello from our studio.</p>
-                        <i>Since 2019 · Kandy</i>
-                    </div>
-                    <article>
-                        <h3>Free shipping</h3>
-                        <strong>$0</strong>
-                        <small>Orders over $80</small>
-                    </article>
-                    <article>
-                        <h3>Handmade</h3>
-                        <strong>100%</strong>
-                        <small>Small-batch ceramics</small>
-                    </article>
-                    <article>
-                        <h3>Easy returns</h3>
-                        <strong>30d</strong>
-                        <small>No questions asked</small>
-                    </article>
-                </section>
-               <!-- Shop and featured product -->
-               <section class="shop" id="#shop" aria-label="Shop the collection">
-                <figure>
-                    <figcaption>New</figcaption>
-                    <img src="image/bowl.webp" alt="Ceramic bowl filled with oranges">
-                </figure>
-                <figure>
-                    <figcaption>$32</figcaption>
-                    <img src="image/stems.webp" alt="Small studio vessels with dried stems">
-                </figure>
-                <article class="product">
-                    <div class="product-label">
-                        <span>Studio pick</span>
-                        <span>&#9733; 4.9 </span>
-                    </div>
-                    <h2>Amber bud vase</h2>
-                    <img src="image/vase.webp" alt="Amber bud vase with a narrow neck">
-                    <p>Hand-glazed stoneware, 14 cm. Perfect for a single stem or dried grass.</p>
-                    <div class="action">
-                       <a class="button pale" href="#details">Details</a>
-                        <a class="button" href="#bag">Add — $48</a>
-                    </div>
-                    <div class="swatches" aria-label="Available finishes: cream, peach, grey, chalk and apricot">
-                        <i></i><i></i><i></i><i></i><i></i>
-                    </div>
-                </article>
-
-               </section>
-               <!-- Journal -->
-                <section class="journal" id="journal">
-                    <article class="editorial">
-                        <h2>Designing for<br>stillness</h2>
-                        <p>Our journal explores the small details that make a home feel restful — natural light, honest materials and the colour of ripe fruit.</p>
-                        <a href="#article">Read the journal</a> 
-                        <a href="#guide">Styling guide</a>
-                    </article>
-                    <article id="article">
-                        <small>Journal · 05 min</small>
-                        <h2>Five ways to style <em>citrus tones</em></h2>
-                        <p>Warm oranges pair beautifully with chalky whites and soft greys. Start with one hero object and build around it.</p>
-                        <h3 id="guide">Inside</h3>
-                        <ul>
-                            <li>Choosing a focal piece</li>
-                            <li>Layering texture with dried stems</li>
-                            <li>Balancing warm and cool</li>
-                        </ul>
-                        
-                    </article>
-                    <article class="look">
-                        <h2>Shop the look</h2>
-                        <a href="#shop">
-                            <span>Morning set <b>$96</b></span>
-                            <img src="images/morning.webp" alt="Morning set styled with citrus fruit">
-                        </a> 
-                    </article>                    
-                </section>
-                <!-- Studio and newsletter -->
-                 <section class="visit" id="studio">
-                    <div>
-                        <h2>Visit our studio</h2>
-                        <small>Open Thu - Sun · 10am - 6pm</small>
-                        <p>Come by for tea, browse seconds at studio prices, or book a private pottery session for two.</p>
-                        <a class="button" href="#booking">Book a visit</a>
-                    </div>
-                    <div class="newsletter" id="contact">
-                        <span class="label">The Citra letter</span>
-                        <h2>Seasonal notes, once a month</h2>
-                        <p>New collections, studio stories and 10% off your first order.</p>
-                        <form action="#newsletter-info">
-                            <label for="email">Your email</label>
-                            <div>
-                                <input id="email" type="email" placeholder="Your email" required>
-                                <button class="button">Join</button>
-                            </div>
-                        </form>
-                    </div>
-                 </section>
-
-         </main>
-         <!-- Footer -->
-          <footer>
-            <span>&copy; 2026 Citra &amp; Co. — Handmade with warmth</span>
-            <nav aria-label="Footer">
-                <a href="https://www.instagram.com/">Instagram</a>
-                <a href="https://www.pinterest.com/">Pinterest</a>
-                <a href="#privacy">Privacy</a>
-            </nav>
-        </footer>
-        <!-- CSS :target displays the matching note after a link is selected. -->
-        <aside class="note" id="details">
-            <h2>Amber bud vase</h2>
-            <p>Hand-glazed stoneware, 14 cm. Wipe gently with a damp cloth.</p>
-            <a href="#shop">Back to shop</a>
-        </aside>
-        <aside class="note" id="sign-in">
-            <h2>Sign in</h2>
-            <p>Accounts are unavailable in this class demo.</p>
-            <a href="#home">Back to home</a>
-        </aside>
-        <aside class="note" id="bag">
-            <h2>Shopping bag</h2>
-            <p>This sample storefront displays products only. Checkout is unavailable.</p>
-            <a href="#shop">Back to shop</a>
-        </aside>
-        <aside class="note" id="booking">
-            <h2>Studio visits</h2>
-            <p>Thursday to Sunday, 10am to 6pm. Online booking is unavailable in this demo.</p>
-            <a href="#studio">Back to studio</a>
-        </aside>
-        <aside class="note" id="newsletter-info">
-            <h2>The Citra letter</h2>
-            <p>This is a demonstration form. Your email has not been saved.</p>
-            <a href="#contact">Back to newsletter</a>
-        </aside>
-        <aside class="note" id="privacy">
-            <h2>Privacy</h2>
-            <p>This demo does not store newsletter addresses.</p>
-            <a href="#contact">Back to contact</a>
-        </aside>
-    </div>   
+        <h2>Amber bud vase</h2>
+        <img src="image/vase.webp" alt="Amber bud vase with a narrow neck">
+        <p>Hand-glazed stoneware, 14 cm. Perfect for a single stem or dried grass.</p>
+        <div class="actions">
+            <a class="button pale" href="#details">Details</a>
+            <a class="button" href="#bag">Add — $48</a>
+        </div>
+      </div>
+      <div class="swatches" aria-label="Available finishes: cream, peach, grey, chalk and apricot">
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+     </div>
+      </article>
+    </section>
+    <!-- 7. Journal -->
+    <section class="journal" id="journal">
+      <article class="editorial">
+        <h2>Designing for<br>stillness</h2>
+        <p>Our journal explores the small details that make a home feel restful — natural light, honest materials and the colour of ripe fruit.</p>
+        <a href="#article">Read the journal</a> 
+        <a href="#guide">Styling guide</a>
+    </article>
+      <article id="article">
+        <small>Journal · 05 min</small>
+        <h2>Five ways to style <em>citrus tones</em></h2>
+        <p>Warm oranges pair beautifully with chalky whites and soft greys. Start with one hero object and build around it.</p>
+        <h3 id="guide">Inside</h3>
+        <ul>
+            <li>Choosing a focal piece</li>
+            <li>Layering texture with dried stems</li>
+            <li>Balancing warm and cool</li>
+        </ul>
+    </article>
+      <article class="look">
+        <h2>Shop the look</h2>
+        <a href="#shop">
+            <span>Morning set <b>$96</b></span>
+            <img src="image/morning.webp" alt="Morning set styled with citrus fruit">
+        </a>
+    </article>
+    </section>
+    <!-- 8. Studio and newsletter -->
+    <section class="visit" id="studio">
+      <div>
+        <h2>Visit our studio</h2>
+        <small>Open Thu – Sun · 10am – 6pm</small>
+        <p>Come by for tea, browse seconds at studio prices, or book a private pottery session for two.</p>
+        <a class="button" href="#booking">Book a visit</a>
+    </div>
+      <div class="newsletter" id="contact">
+        <span class="label">The Citra letter</span>
+        <h2>Seasonal notes, once a month</h2>
+        <p>New collections, studio stories and 10% off your first order.</p>
+        <form action="#newsletter-info">
+            <label for="email">Your email</label>
+            <div>
+                <input id="email" type="email" placeholder="Your email" required>
+                <button class="button">Join</button>
+            </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <!-- 9. Footer -->
+  <footer>
+    <span>© 2026 Citra &amp; Co. — Handmade with warmth</span>
+    <nav aria-label="Footer">
+        <a href="https://www.instagram.com/">Instagram</a>
+        <a href="https://www.pinterest.com/">Pinterest</a>
+        <a href="#privacy">Privacy</a></nav></footer>
+  <!-- CSS :target displays the matching note after a link is selected. -->
+  <aside class="note" id="details">
+    <h2>Amber bud vase</h2>
+    <p>Hand-glazed stoneware, 14 cm. Wipe gently with a damp cloth.</p>
+    <a href="#shop">Back to shop</a>
+</aside>
+  <aside class="note" id="sign-in">
+    <h2>Sign in</h2>
+    <p>Accounts are unavailable in this class demo.</p>
+    <a href="#home">Back to home</a>
+</aside>
+  <aside class="note" id="bag">
+    <h2>Shopping bag</h2>
+    <p>This sample storefront displays products only. Checkout is unavailable.</p>
+    <a href="#shop">Back to shop</a>
+</aside>
+  <aside class="note" id="booking">
+    <h2>Studio visits</h2>
+    <p>Thursday to Sunday, 10am to 6pm. Online booking is unavailable in this demo.</p>
+    <a href="#studio">Back to studio</a>
+</aside>
+  <aside class="note" id="newsletter-info">
+    <h2>The Citra letter</h2>
+    <p>This is a demonstration form. Your email has not been saved.</p>
+    <a href="#contact">Back to newsletter</a>
+</aside>
+  <aside class="note" id="privacy">
+    <h2>Privacy</h2>
+    <p>This demo does not store newsletter addresses.</p>
+    <a href="#contact">Back to contact</a>
+</aside>
+</div>
 </body>
 </html>
