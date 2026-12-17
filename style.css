@@ -1206,3 +1206,50 @@ body:has(dialog[open]) {
 #grid article {min-width:0}
 #grid .btn, #grid .soft {padding:10px 13px}
 
+
+.perk {
+  padding: 25px 12px;
+  border: 1px solid #e2e4e6;
+  border-radius: 6px;
+  transition: 0.25s;
+  font-size: 14px;
+}
+.perk:first-child,
+.perk:hover,
+.perk:focus {
+  border-color: #ff963d;
+  box-shadow: 0 10px 20px #e66e1718;
+}
+.perk:hover {
+  transform: translateY(-5px);
+}
+.perk h2,
+.perk strong {
+  display: block;
+  color: #c04b05;
+  font: 21px Georgia;
+  margin: 12px 0;
+}
+button.perk {
+  text-align: left;
+  padding: 26px;
+}
+.perk small {
+  display: block;
+  margin-block: 10px;
+}
+#reserve :is(input, select, textarea) {
+  display: block;
+  margin-top: 6px;
+}
+#reserve [aria-invalid="true"] {
+  border: 1px solid #bb1717;
+}
+.error {
+  color: #ad2020;
+  display: block;
+  text-transform: none;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
