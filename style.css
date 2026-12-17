@@ -1079,3 +1079,7 @@ header h1 em {
 #article li[hidden] {display:none}
 .look .button {margin-top:.7rem}
 #feedback {margin:.75rem 0;color:var(--ink)}
+
+#back {position:fixed;bottom:1rem;right:1rem;background:var(--accent);color:white;border-radius:50%;width:44px;text-align:center;line-height:44px}
+body:has(dialog[open]) {overflow:hidden}
+#toast {pointer-events:none}

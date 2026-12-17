@@ -13,7 +13,7 @@
 <script src="main.js" defer></script>
 <script src="home.js" defer></script>
 </head>
-<body>
+<body id="top">
 <div class="page" id="home">
  <!-- 1. Header and page title -->
 <header>
@@ -33,11 +33,11 @@
 
             <a href="shop.html">Shop</a>
 
-            <a href="#collections">Collections</a>
+            <a href="index.html#collections">Collections</a>
 
-            <a href="#journal">Journal</a>
+            <a href="index.html#journal">Journal</a>
 
-            <a href="#about">About</a>
+            <a href="index.html#about">About</a>
 
             <a href="studio.html">Studio</a>
 
@@ -286,24 +286,16 @@
   </main>
   <!-- 9. Footer -->
   <footer>
-    <span>© 2026 Citra &amp; Co. — Handmade with warmth</span>
+    <span>© <span id="year"></span> Citra &amp; Co. — Handmade with warmth</span>
     <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="studio.html">Studio</a>
         <a href="https://www.instagram.com/">Instagram</a>
         <a href="https://www.pinterest.com/">Pinterest</a>
         <a href="#privacy">Privacy</a></nav></footer>
-  <!-- CSS :target displays the matching note after a link is selected. -->
-  <aside class="note" id="details">
-    <h2>Amber bud vase</h2>
-    <p>Hand-glazed stoneware, 14 cm. Wipe gently with a damp cloth.</p>
-    <a href="#shop">Back to shop</a>
-</aside>
-<aside class="note" id="sign-in">
-    <h2>Sign in</h2>
-    <p>Accounts are unavailable in this class demo.</p>
-    <a href="#home">Back to home</a>
-</aside>
-<!-- Shopping Bag Drawer -->
-<dialog id="bag" aria-label="Shopping bag">
+  <!-- Shopping bag -->
+  <dialog id="bag" aria-label="Shopping bag">
 
     <!-- Bag Header -->
     <div class="bag-header">
@@ -351,21 +343,12 @@
 
 <!-- Notification Message -->
 <div id="toast" role="status" hidden></div>
-  <aside class="note" id="booking">
-    <h2>Studio visits</h2>
-    <p>Thursday to Sunday, 10am to 6pm. Online booking is unavailable in this demo.</p>
-    <a href="#studio">Back to studio</a>
-</aside>
-  <aside class="note" id="newsletter-info">
-    <h2>The Citra letter</h2>
-    <p>This is a demonstration form. Your email has not been saved.</p>
-    <a href="#contact">Back to newsletter</a>
-</aside>
   <aside class="note" id="privacy">
     <h2>Privacy</h2>
-    <p>This demo does not store newsletter addresses.</p>
-    <a href="#contact">Back to contact</a>
-</aside>
+    <p>This class demo saves your bag, visits, favorites and newsletter address in this browser only. Use sample details. No payment, reservation or email is sent.</p>
+    <a href="#top">Back to top</a>
+  </aside>
+  <a id="back" hidden href="#top" aria-label="Back to top">↑</a>
 </div>
 </body>
 </html>

@@ -285,3 +285,9 @@ document.addEventListener("click", event => {
 
 const read = key => JSON.parse(localStorage.getItem("citra-" + key) || "[]");
 const save = (key, value) => localStorage.setItem("citra-" + key, JSON.stringify(value));
+
+$("year").textContent = new Date().getFullYear();
+window.addEventListener("scroll", () => $("back").hidden = window.scrollY < 400);
+navigation.addEventListener("click", () => {
+    if (navigation.classList.contains("open")) menuButton.click();
+});
