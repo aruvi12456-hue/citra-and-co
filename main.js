@@ -44,7 +44,9 @@ shoppingBag.addEventListener("click", function (event) {
 });
 // Shopping Bag Data
 
-let cart = [];
+let cart = JSON.parse(
+    localStorage.getItem("citraCart")
+) || [];
 
 const addVase = document.getElementById("addVase");
 const bagCount = document.getElementById("count");
@@ -73,9 +75,15 @@ function updateBag() {
     bagCount.textContent = cart.reduce(
         (total, item) => total + item.quantity, 0
     );
+
     renderCart();
+
     calculateTotal();
 
+    localStorage.setItem(
+        "citraCart",
+        JSON.stringify(cart)
+    );
 }
 
 if (addVase) {
@@ -205,3 +213,5 @@ function calculateTotal() {
 
     checkout.disabled = cart.length === 0;
 }
+// Load saved shopping bag
+updateBag();
