@@ -249,15 +249,60 @@
     <a href="#shop">Back to shop</a>
 </aside>
   <aside class="note" id="sign-in">
+<aside class="note" id="sign-in">
     <h2>Sign in</h2>
     <p>Accounts are unavailable in this class demo.</p>
     <a href="#home">Back to home</a>
 </aside>
-  <aside class="note" id="bag">
-    <h2>Shopping bag</h2>
-    <p>This sample storefront displays products only. Checkout is unavailable.</p>
-    <a href="#shop">Back to shop</a>
-</aside>
+<!-- Shopping Bag Drawer -->
+<dialog id="bag" aria-label="Shopping bag">
+
+    <!-- Bag Header -->
+    <div class="bag-header">
+        <h2>Your Bag</h2>
+
+        <button id="closeBag" aria-label="Close bag">
+            ✕
+        </button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="shipping-info">
+
+        <p id="shipping">
+            Spend $80 to get free shipping
+        </p>
+
+        <progress id="progress" value="0" max="80">
+        </progress>
+
+    </div>
+
+    <!-- Shopping Bag Products -->
+    <div id="items">
+
+        <p>Your shopping bag is empty.</p>
+
+    </div>
+
+    <!-- Bag Footer -->
+    <div class="bag-footer">
+
+        <div class="subtotal-row">
+            <h3>Subtotal</h3>
+            <strong id="subtotal">$0</strong>
+        </div>
+
+        <button id="checkout" disabled>
+            Checkout
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- Notification Message -->
+<div id="toast" role="status" hidden></div>
   <aside class="note" id="booking">
     <h2>Studio visits</h2>
     <p>Thursday to Sunday, 10am to 6pm. Online booking is unavailable in this demo.</p>
