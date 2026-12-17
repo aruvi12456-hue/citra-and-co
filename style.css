@@ -695,3 +695,134 @@ footer {
         white-space: nowrap;
     }
 }
+/* Shopping Bag Drawer */
+
+#bag {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    width: 420px;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 30px;
+    background: white;
+    border: none;
+    color: var(--ink);
+    box-shadow: -5px 0 30px #00000020;
+}
+
+#bag[open] {
+    display: flex;
+    flex-direction: column;
+    animation: slideIn 0.35s ease;
+}
+
+/* Dark Background */
+
+#bag::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+/* Bag Header */
+
+.bag-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+#closeBag {
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#closeBag:hover {
+    color: var(--orange);
+    transform: rotate(90deg);
+}
+
+/* Shipping Progress */
+
+.shipping-info {
+    padding: 20px 0;
+}
+
+#progress {
+    width: 100%;
+    height: 8px;
+    accent-color: var(--orange);
+}
+
+/* Shopping Items */
+
+#items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px 0;
+}
+
+/* Bag Footer */
+
+.bag-footer {
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+}
+
+.subtotal-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#subtotal {
+    font-size: 22px;
+    color: var(--accent);
+}
+
+/* Checkout Button */
+
+#checkout {
+    width: 100%;
+    padding: 15px;
+    background: var(--accent);
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#checkout:hover {
+    background: #733509;
+}
+
+#checkout:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Drawer Animation */
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+    #bag {
+        width: 100%;
+        padding: 20px;
+    }
+}
