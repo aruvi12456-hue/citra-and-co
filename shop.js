@@ -74,7 +74,7 @@ function renderShop() {
         <small>${highlight(p.category, query)} <span class="float-right accent">★ ${p.rating}</span></small>
         <h3 class="mt-4">${highlight(p.name, query)}</h3><p>${highlight(p.description, query)}</p>
         <div class="flex gap-2 items-center mt-auto"><b class="accent mr-auto">$${p.price}</b>
-        <button class="btn" data-add="${p.id}">Add</button></div>
+        <button class="soft" data-view="${p.id}">View</button><button class="btn" data-add="${p.id}">Add</button></div>
       </div>
     </article>`,
       )
@@ -103,5 +103,46 @@ document.addEventListener("click", (event) => {
     if ($("quick").open) button.outerHTML = heart(findProduct(id));
     renderShop();
   }
+  if (button.dataset.view) showProduct(findProduct(button.dataset.view));
+});
+function showProduct(p) {
+  const modal = $("quick");
+  let quantity = 1;
+  modal.innerHTML = `<button data-close class="float-right" aria-label="Close">×</button>
+    <div class="clear-both grid sm:grid-cols-2 items-center gap-6">
+      <div class="productPic bg-mist relative flex justify-center items-center"><img src="${p.image}" alt="${p.name}">${heart(p)}</div>
+      <div><small>${p.category} · ★ ${p.rating}</small><h2>${p.name}</h2><b>$${p.price}</b>
+      <p>${p.description}</p><p>${p.size} · ${p.material}</p>
+      <div class="flex items-center gap-4 mb-4"><button class="soft" id="minus">−</button><span id="qty"></span><button class="soft" id="plus">+</button></div>
+      <button class="btn" id="buy"></button></div></div>`;
+  function update() {
+    $("qty").textContent = quantity;
+    $("minus").disabled = quantity === 1;
+    $("buy").textContent = "Add to bag · $" + quantity * p.price;
+  }
+  $("minus").onclick = () => {
+    quantity--;
+    update();
+  };
+  $("plus").onclick = () => {
+    quantity++;
+    update();
+  };
+  $("buy").onclick = () => {
+    modal.close();
+    addProduct(p.id, quantity);
+  };
+  update();
+  modal.showModal();
+}
+// Dismiss the dialog from its close button or the backdrop. Escape is native.
+$("quick").addEventListener("click", event => {
+  const modal = $("quick");
+  const bounds = modal.getBoundingClientRect();
+  const outside = event.clientX < bounds.left || event.clientX > bounds.right ||
+    event.clientY < bounds.top || event.clientY > bounds.bottom;
+  if (event.target.closest("[data-close]") || (outside && event.target === modal)) modal.close();
 });
 renderShop();
+const linked = findProduct(params.get("product"));
+if (linked) showProduct(linked);
