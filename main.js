@@ -143,3 +143,34 @@ function renderCart() {
         bagItems.appendChild(card);
     });
 }
+// Manage Product Quantities
+
+bagItems.addEventListener("click", function (event) {
+
+    const button = event.target.closest("button");
+
+    if (!button) return;
+
+    const index = Number(button.dataset.index);
+
+    if (!cart[index]) return;
+
+    if (button.classList.contains("plus")) {
+
+        cart[index].quantity++;
+
+    } else if (button.classList.contains("minus")) {
+
+        cart[index].quantity--;
+
+        if (cart[index].quantity <= 0) {
+            cart.splice(index, 1);
+        }
+
+    } else if (button.classList.contains("remove-item")) {
+
+        cart.splice(index, 1);
+    }
+
+    updateBag();
+});
