@@ -68,6 +68,7 @@ function addToBag(product) {
     }
 
     updateBag();
+    showToast("Product added to your bag!");
 }
 
 function updateBag() {
@@ -175,13 +176,14 @@ bagItems.addEventListener("click", function (event) {
         if (cart[index].quantity <= 0) {
             cart.splice(index, 1);
         }
-
     } else if (button.classList.contains("remove-item")) {
 
         cart.splice(index, 1);
     }
 
     updateBag();
+
+    showToast("Shopping bag updated!");
 });
 // Calculate Shopping Bag Total
 
@@ -217,7 +219,7 @@ function calculateTotal() {
 updateBag();
 // Checkout Functionality
 
-checkout.addEventListener("click", function () {
+checkout.addEventListenercheckout.addEventListener("click", function () {
 
     if (cart.length === 0) return;
 
@@ -234,4 +236,33 @@ checkout.addEventListener("click", function () {
             <p>Your order has been placed successfully.</p>
         </div>
     `;
+
+    showToast("Order placed successfully!");
+
 });
+// Toast Notification
+
+const toast = document.getElementById("toast");
+
+let toastTimer;
+
+function showToast(message) {
+
+    const container = shoppingBag.open
+        ? shoppingBag
+        : document.body;
+
+    container.appendChild(toast);
+
+    toast.textContent = message;
+    toast.hidden = false;
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(function () {
+
+        toast.hidden = true;
+        document.body.appendChild(toast);
+
+    }, 2500);
+}
