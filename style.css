@@ -1269,3 +1269,15 @@ details[open] summary:after {
   content: "×";
 }
 
+/* Allow the newsletter field to shrink on narrow phones. */
+.visit > div, #newsletter input {
+  min-width: 0;
+}
+@media (max-width: 380px) {
+  #newsletter > div {
+    flex-wrap: wrap;
+  }
+  #newsletter input {
+    width: 100%;
+  }
+}
