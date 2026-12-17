@@ -84,14 +84,39 @@
           <span id="greeting"></span> · Autumn Edit 2026
         </p>
         <h2>Our signature collection</h2>
-        <small>
-            <span class="dots" aria-hidden="true">&bull;&bull;&bull;</span>
-             3 finishes
-        </small>
+        <!-- Hero Finish Selector -->
+<div class="finish-selector">
+
+    <button class="finish-dot peach active"
+            data-color="peach"
+            aria-label="Peach finish"
+            aria-pressed="true">
+    </button>
+
+    <button class="finish-dot sage"
+            data-color="sage"
+            aria-label="Sage finish"
+            aria-pressed="false">
+    </button>
+
+    <button class="finish-dot blue"
+            data-color="blue"
+            aria-label="Blue finish"
+            aria-pressed="false">
+    </button>
+
+    <span id="finishLabel">Peach · 3 Finishes</span>
+
+</div>
         <p>Each vessel is thrown by hand in small batches, glazed in soft mineral whites and peach clay. Pair them with seasonal stems for an effortless still life.</p>
         <a class="button" href="#shop">Shop now</a>
       </div>
-      <img src="image/hero.webp" alt="White and peach ceramic vases with leafy stems and fresh oranges">
+      <div class="hero-image" id="heroImage">
+
+    <img src="image/hero.webp"
+         alt="Ceramic vases with leafy stems and fresh oranges">
+
+</div>
     </section>
 
     <!-- 3. Statistics and testimonial -->
