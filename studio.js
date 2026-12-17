@@ -160,3 +160,17 @@ refreshHours();
 setInterval(refreshHours, 30000);
 listBookings();
 
+
+const questions = [...document.querySelectorAll("details")];
+for (const question of questions) {
+  question.querySelector("summary").onclick = () => {
+    for (const other of questions) if (other !== question) other.open = false;
+    $("toggle").textContent = "Open all";
+  };
+}
+$("toggle").onclick = () => {
+  const open = !questions.every((question) => question.open);
+  questions.forEach((question) => (question.open = open));
+  $("toggle").textContent = open ? "Close all" : "Open all";
+};
+

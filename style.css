@@ -1253,3 +1253,19 @@ button.perk {
   letter-spacing: 0;
 }
 
+
+summary {
+  cursor: pointer;
+  padding: 18px 0;
+  border-bottom: 1px solid #ddd;
+  list-style: none;
+}
+summary:after {
+  content: "+";
+  float: right;
+  color: #cb5000;
+}
+details[open] summary:after {
+  content: "×";
+}
+
