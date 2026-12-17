@@ -42,3 +42,50 @@ shoppingBag.addEventListener("click", function (event) {
     }
 
 });
+// Shopping Bag Data
+
+let cart = [];
+
+const addVase = document.getElementById("addVase");
+const bagCount = document.getElementById("count");
+const bagItems = document.getElementById("items");
+
+function addToBag(product) {
+
+    const existingProduct = cart.find(
+        item => item.id === product.id
+    );
+
+    if (existingProduct) {
+        existingProduct.quantity++;
+    } else {
+        cart.push({
+            ...product,
+            quantity: 1
+        });
+    }
+
+    updateBag();
+}
+
+function updateBag() {
+
+    bagCount.textContent = cart.reduce(
+        (total, item) => total + item.quantity, 0
+    );
+
+}
+
+if (addVase) {
+    addVase.addEventListener("click", function () {
+
+        const product = {
+            id: this.dataset.id,
+            name: this.dataset.name,
+            price: Number(this.dataset.price),
+            image: this.dataset.image
+        };
+
+        addToBag(product);
+    });
+}
