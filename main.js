@@ -52,18 +52,18 @@ const addVase = document.getElementById("addVase");
 const bagCount = document.getElementById("count");
 const bagItems = document.getElementById("items");
 
-function addToBag(product) {
+function addToBag(product, quantity = 1) {
 
     const existingProduct = cart.find(
-        item => item.id === product.id
+        item => item.id === product.id && item.finish === product.finish
     );
 
     if (existingProduct) {
-        existingProduct.quantity++;
+        existingProduct.quantity += quantity;
     } else {
         cart.push({
             ...product,
-            quantity: 1
+            quantity
         });
     }
 
@@ -94,7 +94,8 @@ if (addVase) {
             id: this.dataset.id,
             name: this.dataset.name,
             price: Number(this.dataset.price),
-            image: this.dataset.image
+            image: this.dataset.image,
+            finish: this.dataset.finish || "Amber"
         };
 
         addToBag(product);
@@ -124,7 +125,7 @@ function renderCart() {
 
                 <h3></h3>
 
-                <p>$${item.price}</p>
+                <p class="item-price"></p>
 
                 <div class="quantity-controls">
 
@@ -147,8 +148,9 @@ function renderCart() {
             </div>
         `;
 
+        card.querySelector(".item-price").textContent = "$" + item.price;
         card.querySelector("img").src = item.image;
-        card.querySelector("h3").textContent = item.name;
+        card.querySelector("h3").textContent = item.name + (item.finish ? " · " + item.finish : "");
 
         bagItems.appendChild(card);
     });
@@ -268,3 +270,15 @@ function showToast(message) {
 }
 // Shared DOM lookup for all three pages
 const $ = id => document.getElementById(id);
+
+const findProduct = id => products.find(item => item.id === id);
+
+function addProduct(id, quantity = 1) {
+    const product = findProduct(id);
+    if (product) addToBag(product, quantity);
+}
+
+document.addEventListener("click", event => {
+    const button = event.target.closest("[data-add]");
+    if (button) addProduct(button.dataset.add);
+});

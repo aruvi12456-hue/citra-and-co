@@ -9,6 +9,7 @@
 
 <!-- Custom CSS -->
 <link rel="stylesheet" href="style.css">
+<script src="products.js" defer></script>
 <script src="main.js" defer></script>
 <script src="home.js" defer></script>
 </head>
@@ -109,7 +110,7 @@
 
 </div>
         <p>Each vessel is thrown by hand in small batches, glazed in soft mineral whites and peach clay. Pair them with seasonal stems for an effortless still life.</p>
-        <a class="button" href="#shop">Shop now</a>
+        <a class="button" href="shop.html">Shop now</a>
       </div>
       <div class="hero-image" id="heroImage">
 
@@ -189,9 +190,10 @@
       <figure>
         <figcaption>New</figcaption>
         <img src="image/bowl.webp" alt="Ceramic bowl filled with oranges">
+        <button class="button pale" data-add="citrus-fruit-bowl">+ Add the bowl</button>
     </figure>
       <figure>
-        <figcaption>$32</figcaption>
+        <figcaption>Botanicals</figcaption>
         <img src="image/stems.webp" alt="Small studio vessels with dried stems">
     </figure>
       <article class="product">
@@ -201,10 +203,11 @@
                 <span>★ 4.9</span>
             </div>
         <h2>Amber bud vase</h2>
-        <img src="image/vase.webp" alt="Amber bud vase with a narrow neck">
+        <small id="vaseLabel">Finish · Amber</small>
+        <img id="vase" src="image/vase.webp" alt="Amber bud vase with a narrow neck">
         <p>Hand-glazed stoneware, 14 cm. Perfect for a single stem or dried grass.</p>
         <div class="actions">
-            <a class="button pale" href="#details">Details</a>
+            <a class="button pale" href="shop.html?product=amber-bud-vase">Details</a>
           <button
             type="button"
             class="button"
@@ -219,13 +222,13 @@
           </button>
         </div>
       </div>
-      <div class="swatches" aria-label="Available finishes: cream, peach, grey, chalk and apricot">
-        <i></i>
-        <i></i>
-        <i></i>
-        <i></i>
-        <i></i>
-     </div>
+      <div class="swatches" role="group" aria-label="Vase finishes">
+        <button data-finish="Amber" aria-label="Amber" aria-pressed="true"></button>
+        <button data-finish="Peach" aria-label="Peach" aria-pressed="false"></button>
+        <button data-finish="Mist" aria-label="Mist" aria-pressed="false"></button>
+        <button data-finish="Chalk" aria-label="Chalk" aria-pressed="false"></button>
+        <button data-finish="Apricot" aria-label="Apricot" aria-pressed="false"></button>
+      </div>
       </article>
     </section>
     <!-- 7. Journal -->

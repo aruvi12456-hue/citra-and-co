@@ -172,3 +172,15 @@ changeFruit(0);
 $("fruitNext").onclick = () => changeFruit(1);
 $("fruitPrev").onclick = () => changeFruit(-1);
 
+
+// The selected finish is also included in the bag.
+const vaseFilters = ["none", "hue-rotate(-18deg)", "hue-rotate(170deg) saturate(.4)", "grayscale(1) brightness(1.22)", "saturate(2.5)"];
+const swatches = document.querySelectorAll("[data-finish]");
+swatches.forEach((swatch, index) => {
+    swatch.addEventListener("click", () => {
+        swatches.forEach(button => button.setAttribute("aria-pressed", button === swatch));
+        $("vase").style.filter = vaseFilters[index];
+        $("vaseLabel").textContent = "Finish · " + swatch.dataset.finish;
+        $("addVase").dataset.finish = swatch.dataset.finish;
+    });
+});
