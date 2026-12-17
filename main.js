@@ -12,3 +12,33 @@ menuButton.addEventListener("click", function () {
     menuButton.setAttribute("aria-expanded", isOpen);
 
 });
+// Shopping Bag Elements
+const bagButton = document.getElementById("bagButton");
+const shoppingBag = document.getElementById("bag");
+const closeBag = document.getElementById("closeBag");
+
+// Open Shopping Bag
+bagButton.addEventListener("click", function () {
+    shoppingBag.showModal();
+});
+
+// Close Shopping Bag
+closeBag.addEventListener("click", function () {
+    shoppingBag.close();
+});
+
+// Close when clicking outside the shopping bag
+shoppingBag.addEventListener("click", function (event) {
+
+    const box = shoppingBag.getBoundingClientRect();
+
+    if (
+        event.clientX < box.left ||
+        event.clientX > box.right ||
+        event.clientY < box.top ||
+        event.clientY > box.bottom
+    ) {
+        shoppingBag.close();
+    }
+
+});
