@@ -184,3 +184,33 @@ swatches.forEach((swatch, index) => {
         $("addVase").dataset.finish = swatch.dataset.finish;
     });
 });
+
+$("read").onclick = () => {
+  const more = document.querySelector("#journal li:last-child").hidden;
+  document
+    .querySelectorAll("#journal li:nth-child(n+4)")
+    .forEach((el) => (el.hidden = !more));
+  $("read").setAttribute("aria-expanded",more);
+  $("read").textContent = more ? "Show less" : "Read the journal";
+  $("time").textContent = more ? "Journal · 5 min" : "Journal · 3 min";
+};
+$("newsletter").onsubmit = (event) => {
+  event.preventDefault();
+  const email = $("email").value.trim().toLowerCase();
+  const list = read("emails");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    $("feedback").textContent =
+      "Enter a valid email, such as name@example.com.";
+    $("email").animate(
+      [{ translate: "-5px" }, { translate: "5px" }, { translate: "0" }],
+      { duration: 160, iterations: 2 },
+    );
+  } else if (list.includes(email))
+    $("feedback").textContent = "Already on the list.";
+  else {
+    save("emails", [...list, email]);
+    $("feedback").textContent = "Welcome to the Citra letter!";
+    $("email").value = "";
+  }
+};
+

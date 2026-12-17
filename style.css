@@ -1072,3 +1072,10 @@ header h1 em {
 #vase {transition:filter .25s}
 #vaseLabel {display:block;margin-top:.5rem}
 .shop figure .button {margin-top:.6rem}
+
+/* Journal and email signup */
+#read {font-size:.78rem; text-decoration:underline; margin-right:.7rem}
+#article ul {list-style:disc;padding-left:1rem}
+#article li[hidden] {display:none}
+.look .button {margin-top:.7rem}
+#feedback {margin:.75rem 0;color:var(--ink)}

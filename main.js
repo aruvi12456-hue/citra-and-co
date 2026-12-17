@@ -282,3 +282,6 @@ document.addEventListener("click", event => {
     const button = event.target.closest("[data-add]");
     if (button) addProduct(button.dataset.add);
 });
+
+const read = key => JSON.parse(localStorage.getItem("citra-" + key) || "[]");
+const save = (key, value) => localStorage.setItem("citra-" + key, JSON.stringify(value));
