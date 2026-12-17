@@ -74,6 +74,7 @@ function updateBag() {
         (total, item) => total + item.quantity, 0
     );
     renderCart();
+    calculateTotal();
 
 }
 
@@ -174,3 +175,33 @@ bagItems.addEventListener("click", function (event) {
 
     updateBag();
 });
+// Calculate Shopping Bag Total
+
+const subtotal = document.getElementById("subtotal");
+const shipping = document.getElementById("shipping");
+const progress = document.getElementById("progress");
+const checkout = document.getElementById("checkout");
+
+function calculateTotal() {
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
+
+    subtotal.textContent = "$" + total;
+
+    progress.value = Math.min(total, 80);
+
+    if (total >= 80) {
+
+        shipping.textContent = "Free shipping unlocked!";
+
+    } else {
+
+        shipping.textContent =
+            "Spend $" + (80 - total) + " more for free shipping";
+    }
+
+    checkout.disabled = cart.length === 0;
+}
