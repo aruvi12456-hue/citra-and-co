@@ -215,3 +215,23 @@ function calculateTotal() {
 }
 // Load saved shopping bag
 updateBag();
+// Checkout Functionality
+
+checkout.addEventListener("click", function () {
+
+    if (cart.length === 0) return;
+
+    const orderNumber = "CITRA-" + Date.now();
+
+    cart = [];
+
+    updateBag();
+
+    bagItems.innerHTML = `
+        <div class="order-success">
+            <h3>Thank you for your order!</h3>
+            <p>Order Number: ${orderNumber}</p>
+            <p>Your order has been placed successfully.</p>
+        </div>
+    `;
+});
