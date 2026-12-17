@@ -633,3 +633,65 @@ footer {
     justify-content: flex-start;
   }
 }
+/* A18 - Interactive Navigation */
+
+#nav a {
+    transition: color 0.3s ease;
+}
+
+#nav a[aria-current="page"] {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+#bagButton {
+    background: transparent;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#bagButton:hover {
+    background: var(--accent);
+    color: white;
+}
+
+#menu {
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+/* Responsive Navigation */
+
+@media (max-width: 1023px) {
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    #nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        order: 3;
+        padding: 20px 0;
+        gap: 20px;
+    }
+
+    #nav.open {
+        display: flex;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .book-visit {
+        display: none;
+    }
+
+    #bagButton {
+        white-space: nowrap;
+    }
+}
