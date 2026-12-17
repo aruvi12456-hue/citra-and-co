@@ -145,18 +145,21 @@
     <section class="collections" id="collections" aria-label="Collections">
       <img class="citrus" src="image/citrus.webp" alt="Arrangement of orange slices">
       <article class="rituals">
-        <h2>Small rituals</h2>
-        <p>Tableware, candles and trinket dishes for slow mornings.</p>
-        <div class="items">
-            <img src="image/rituals.webp" alt="Cup, dish and candle">
-        </div>
-        <span class="dots" aria-hidden="true">○ ● ○</span>
+        <a id="collection" href="shop.html?cat=tableware">
+          <h2 id="collectionTitle">Small Rituals</h2>
+          <p id="caption"></p>
+          <div class="items"><img id="collectionPic" alt="" src="image/rituals.webp"></div>
+        </a>
+        <div id="slides"></div>
       </article>
       <article class="fresh">
-        <h2>Fresh picks</h2>
-        <img src="image/orange.webp" alt="A ripe orange with a green leaf">
-        <span class="arrows" aria-hidden="true">&larr; &rarr;</span>
-    </article>
+        <div class="flex items-center justify-between gap-2"><h2>Fresh picks</h2><small id="variety"></small></div>
+        <img id="orange" src="image/orange.webp" alt="A ripe orange with a green leaf">
+        <div class="flex gap-3">
+          <button id="fruitPrev" aria-label="Previous variety">←</button>
+          <button id="fruitNext" aria-label="Next variety">→</button>
+        </div>
+      </article>
     </section>
     <!-- 5. Studio values -->
     <section class="features" id="about">

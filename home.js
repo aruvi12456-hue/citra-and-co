@@ -123,3 +123,52 @@ setInterval(() => {
 }, 5000);
 
 
+
+const collections = [
+  [
+    "Small Rituals",
+    "tableware",
+    "rituals.webp",
+    "Tableware, candles and trinket dishes for slow mornings.",
+  ],
+  [
+    "Quiet Botanicals",
+    "botanicals",
+    "stems.webp",
+    "Dried stems for a quiet corner.",
+  ],
+  [
+    "Glow & Scent",
+    "candles",
+    "golden-hour-candle.png",
+    "Soft candlelight for the evening.",
+  ],
+];
+dots(
+  "slides",
+  collections.map((item) => item[0]),
+  (i) => {
+    const [name, category, image, text] = collections[i];
+    $("collectionTitle").textContent = name;
+    $("caption").textContent = text;
+    $("collectionPic").src = "image/" + image;
+    $("collection").href = "shop.html?cat=" + category;
+  },
+);
+const fruits = [
+  ["Valencia", 1, 0],
+  ["Blood orange", 0.85, -28],
+  ["Mandarin", 0.72, 13],
+];
+let fruit = 0;
+function changeFruit(step) {
+  fruit = (fruit + step + fruits.length) % fruits.length;
+  const [name, size, hue] = fruits[fruit];
+  $("variety").textContent = name;
+  $("orange").style.transform = "scale(" + size + ")";
+  $("orange").style.filter = "hue-rotate(" + hue + "deg)";
+}
+changeFruit(0);
+$("fruitNext").onclick = () => changeFruit(1);
+$("fruitPrev").onclick = () => changeFruit(-1);
+
