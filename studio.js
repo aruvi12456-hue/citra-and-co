@@ -75,6 +75,88 @@ for (const card of document.querySelectorAll("[data-pick]")) {
     $("booking").scrollIntoView({ behavior: "smooth" });
   };
 }
-form.onsubmit = event => event.preventDefault();
+function listBookings() {
+  $("bookings").replaceChildren();
+  bookings.sort((a, b) => a.date.localeCompare(b.date));
+  if (!bookings.length) $("bookings").textContent = "No bookings yet.";
+  for (const entry of bookings) {
+    const row = document.createElement("article");
+    row.className = "border-b py-5";
+    const text = document.createElement("p");
+    text.textContent =
+      entry.date +
+      " · " +
+      entry.time +
+      " — " +
+      entry.title +
+      " · " +
+      entry.guests +
+      " guest(s) · $" +
+      entry.total;
+    const button = document.createElement("button");
+    button.className = "soft";
+    button.textContent = "Cancel booking";
+    button.onclick = () => {
+      bookings = bookings.filter((item) => item.date !== entry.date);
+      save("bookings", bookings);
+      listBookings();
+      showToast("Booking cancelled");
+    };
+    row.append(text, button);
+    $("bookings").append(row);
+  }
+}
+form.onsubmit = (event) => {
+  event.preventDefault();
+  refreshHours();
+  const data = Object.fromEntries(new FormData(form));
+  const errors = {};
+  if (
+    !/^[\p{L}][\p{L}\p{M} ]*$/u.test(data.fullName.trim()) ||
+    (data.fullName.match(/\p{L}/gu) || []).length < 2
+  )
+    errors.fullName = "Use at least two letters and spaces only.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))
+    errors.email = "Enter a valid email address.";
+  if (data.phone && !/^\d{9,15}$/.test(data.phone))
+    errors.phone = "Enter 9 to 15 digits.";
+  if (!data.experience) errors.experience = "Choose an experience.";
+  if (!/^[1-6]$/.test(data.guests)) errors.guests = "Choose 1 to 6 guests.";
+  if (data.experience === "pottery" && data.guests !== "2")
+    errors.guests = "Pottery requires exactly two guests.";
+  if (!data.date || data.date < today)
+    errors.date = "Select today or a future date.";
+  else if (!isOpenDay(new Date(data.date + "T12:00:00").getDay()))
+    errors.date = "Choose Thursday through Sunday.";
+  else if (bookings.some((b) => b.date === data.date))
+    errors.date = "You already have a visit on this date.";
+  if (!data.time) errors.time = "Choose an available time.";
+  form.querySelectorAll(".error").forEach((el) => el.remove());
+  for (const input of form.querySelectorAll("[name]")) {
+    const error = errors[input.name];
+    input.setAttribute("aria-invalid", Boolean(error));
+    if (!error) continue;
+    const message = document.createElement("span");
+    message.className = "error";
+    message.textContent = error;
+    input.after(message);
+  }
+  if (Object.keys(errors).length) {
+    form.querySelector("[aria-invalid=true]").focus();
+    return;
+  }
+  bookings.push({
+    ...data,
+    title: fields.experience.selectedOptions[0].text,
+    total: $("total").textContent,
+  });
+  save("bookings", bookings);
+  listBookings();
+  form.reset();
+  update();
+  showToast("Visit saved on this browser");
+};
 refreshHours();
 setInterval(refreshHours, 30000);
+listBookings();
+
