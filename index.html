@@ -12,28 +12,66 @@
 </head>
 <body>
 <div class="page" id="home">
-  <!-- 1. Header and page title -->
-  <header>
-    <div class="topbar">
-      <a class="brand" href="#home">
-        <b>C&amp;</b>
-        <span>Citra<br>&amp; Co.</span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#shop">Shop</a>
-        <a href="#collections">Collections</a>
-        <a href="#journal">Journal</a>
-        <a href="#studio">Studio</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="account">
-        <a href="#sign-in">Sign in</a>
-        <a class="pill" href="#bag">&bull; Bag (2)</a>
+ <!-- 1. Header and page title -->
+<header>
+
+    <div class="topbar flex items-center justify-between">
+
+        <!-- Brand Logo -->
+        <a class="brand" href="index.html">
+            <b>C&amp;</b>
+            <span>Citra<br>&amp; Co.</span>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav id="nav" aria-label="Main navigation">
+
+            <a href="index.html" aria-current="page">Home</a>
+
+            <a href="shop.html">Shop</a>
+
+            <a href="#collections">Collections</a>
+
+            <a href="#journal">Journal</a>
+
+            <a href="#about">About</a>
+
+            <a href="studio.html">Studio</a>
+
+        </nav>
+
+        <!-- Booking and Shopping Bag -->
+        <div class="account flex items-center gap-4">
+
+            <a href="studio.html#booking" class="book-visit">
+                Book a Visit
+            </a>
+
+            <button class="pill" id="bagButton" type="button">
+                &bull; Bag (<span id="count">0</span>)
+            </button>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu"
+                    type="button"
+                    class="lg:hidden"
+                    aria-label="Toggle navigation"
+                    aria-controls="nav"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+        </div>
+
     </div>
-</div>
-    <h1>Sunlit objects &amp; elements<br><em>for calm homes</em></h1>
+
+    <!-- Page Title -->
+    <h1>
+        Sunlit objects &amp; elements
+        <br>
+        <em>for calm homes</em>
+    </h1>
+
 </header>
   <main>
     <!-- 2. Signature collection -->
