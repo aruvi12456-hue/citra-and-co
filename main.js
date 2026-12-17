@@ -266,3 +266,5 @@ function showToast(message) {
 
     }, 2500);
 }
+// Shared DOM lookup for all three pages
+const $ = id => document.getElementById(id);

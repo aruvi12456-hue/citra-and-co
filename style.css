@@ -1044,3 +1044,17 @@ header h1 em {
     width: 6.5%;
     height: 16%;
 }
+/* Testimonials and motion */
+#reviews .review-copy {flex:1; text-align:center; font:1.1rem/1.55 Georgia,serif}
+#reviews { min-height: 12rem; }
+#dots, #slides {display:flex; justify-content:center; gap:.25rem}
+#dots button, #slides button {padding: .25rem; opacity: .4; font-size: .8rem}
+#dots [aria-pressed=true], #slides [aria-pressed=true] { opacity:1; transform: scale(1.25) }
+#prev, #next, .fresh button {width:2.1rem; height:2.1rem; border:1px solid white; border-radius:50%}
+#prev:hover,#next:hover,.fresh button:hover {background:white}
+@media(prefers-reduced-motion:no-preference) {
+  .reveal {animation:showSection .5s ease-out}
+  @keyframes showSection {from{opacity:.1;transform:translateY(8px)}}
+}
+.features article {transition:transform .25s}
+.features article:hover {transform:translateY(-6px)}
