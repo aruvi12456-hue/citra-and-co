@@ -73,6 +73,7 @@ function updateBag() {
     bagCount.textContent = cart.reduce(
         (total, item) => total + item.quantity, 0
     );
+    renderCart();
 
 }
 
@@ -87,5 +88,58 @@ if (addVase) {
         };
 
         addToBag(product);
+    });
+}
+// Display Shopping Bag Products
+
+function renderCart() {
+
+    bagItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        bagItems.innerHTML = "<p>Your shopping bag is empty.</p>";
+        return;
+    }
+
+    cart.forEach((item, index) => {
+
+        const card = document.createElement("div");
+
+        card.className = "cart-item";
+
+        card.innerHTML = `
+            <img class="cart-image" alt="Product">
+
+            <div class="cart-details">
+
+                <h3></h3>
+
+                <p>$${item.price}</p>
+
+                <div class="quantity-controls">
+
+                    <button class="minus" data-index="${index}">
+                        −
+                    </button>
+
+                    <span>${item.quantity}</span>
+
+                    <button class="plus" data-index="${index}">
+                        +
+                    </button>
+
+                </div>
+
+                <button class="remove-item" data-index="${index}">
+                    Remove
+                </button>
+
+            </div>
+        `;
+
+        card.querySelector("img").src = item.image;
+        card.querySelector("h3").textContent = item.name;
+
+        bagItems.appendChild(card);
     });
 }
