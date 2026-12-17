@@ -856,3 +856,67 @@ header h1 em {
     font-weight: 400;
     letter-spacing: 0.07em;
 }
+/* Shopping Bag Product Cards */
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.cart-image {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    background: var(--mist);
+    border-radius: 8px;
+}
+
+.cart-details {
+    flex: 1;
+}
+
+.cart-details h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.cart-details p {
+    color: var(--accent);
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.quantity-controls button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.quantity-controls button:hover {
+    background: var(--accent);
+    color: white;
+}
+
+.remove-item {
+    color: #b83232;
+    font-size: 12px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.remove-item:hover {
+    text-decoration: underline;
+}
