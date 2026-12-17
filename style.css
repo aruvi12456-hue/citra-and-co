@@ -1083,3 +1083,126 @@ header h1 em {
 #back {position:fixed;bottom:1rem;right:1rem;background:var(--accent);color:white;border-radius:50%;width:44px;text-align:center;line-height:44px}
 body:has(dialog[open]) {overflow:hidden}
 #toast {pointer-events:none}
+
+/* Shop and Studio */
+.pad {
+  padding-inline: clamp(20px, 4.5vw, 64px);
+}
+.btn,
+.soft,
+
+#read,
+#categories,
+label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.accent,
+h1 span,
+h2 span,
+a:hover,
+[aria-current],
+.perk strong {
+  color: #c04b05;
+}
+.btn,
+.soft {
+  display: inline-block;
+  padding: 12px 18px;
+  transition: 0.2s;
+  white-space: nowrap;
+  text-align: center;
+}
+.btn,
+.soft[aria-pressed="true"] {
+  background: #db590b;
+  color: white;
+}
+.soft {
+  background: #fff0e3;
+  color: #a64000;
+}
+.btn:hover,
+.soft:hover,
+.pill:hover {
+  color: white;
+  background: #ac4000;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.subpage input:not([type="checkbox"], [type="range"]),
+select,
+textarea {
+  background: white;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #dce0e2;
+  padding: 11px;
+  font: 15px Arial;
+  letter-spacing: normal;
+}
+input,
+progress {
+  accent-color: #ed7418;
+}
+input[type="range"],
+progress {
+  display: block;
+}
+#search,
+#sort {
+  background: #f7f8f9;
+}
+.productPic {
+  height: 216px;
+  padding-bottom: 10px;
+  background: #edf1f4;
+}
+.productPic img {
+  max-height: 174px;
+  max-width: 96%;
+  object-fit: contain;
+}
+.heart {
+  background: white;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: #d44b02;
+  font-size: 22px;
+}
+dialog {
+  width: min(94%, 740px);
+  padding: clamp(18px, 3vw, 40px);
+  color: inherit;
+  max-height: 92dvh;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #17202882;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+[data-close] {
+  font-size: 30px;
+  line-height: 1;
+  padding: 5px;
+}
+
+.subpage p {margin: 1rem 0; max-width: 56ch}
+.subpage h3 {font: 1.12rem Georgia,serif}
+.subpage .bg-citrus p{color:white}
+.subpage input {flex:none}
+.subpage input[type=range]{padding:0}
+#quick {margin:auto}
+#grid article {min-width:0}
+#grid .btn, #grid .soft {padding:10px 13px}
+
