@@ -219,7 +219,7 @@ function calculateTotal() {
 updateBag();
 // Checkout Functionality
 
-checkout.addEventListenercheckout.addEventListener("click", function () {
+checkout.addEventListener("click", function () {
 
     if (cart.length === 0) return;
 
@@ -233,11 +233,11 @@ checkout.addEventListenercheckout.addEventListener("click", function () {
         <div class="order-success">
             <h3>Thank you for your order!</h3>
             <p>Order Number: ${orderNumber}</p>
-            <p>Your order has been placed successfully.</p>
+            <p>Demo checkout complete. No payment was taken.</p>
         </div>
     `;
 
-    showToast("Order placed successfully!");
+    showToast("Demo checkout complete!");
 
 });
 // Toast Notification
