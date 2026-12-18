@@ -23,50 +23,22 @@ const finishDots = document.querySelectorAll(".finish-dot");
 const heroImage = document.getElementById("heroImage");
 const finishLabel = document.getElementById("finishLabel");
 
-const finishes = {
-    peach: {
-        name: "Peach",
-        hue: "0deg"
-    },
+const finishes = { peach: "Peach", sage: "Sage", blue: "Blue" };
 
-    sage: {
-        name: "Sage",
-        hue: "90deg"
-    },
-
-    blue: {
-        name: "Blue",
-        hue: "180deg"
-    }
-};
-
-finishDots.forEach(function (dot) {
-
-    dot.addEventListener("click", function () {
-
-        finishDots.forEach(function (button) {
-
-            button.classList.remove("active");
-            button.setAttribute("aria-pressed", "false");
-
-        });
-
-        dot.classList.add("active");
-        dot.setAttribute("aria-pressed", "true");
-
+finishDots.forEach((dot) => {
+    dot.addEventListener("click", () => {
         const color = dot.dataset.color;
-
-        heroImage.style.setProperty(
-            "--hue",
-            finishes[color].hue
-        );
-
-        finishLabel.textContent =
-            finishes[color].name + " · 3 Finishes";
-
+        heroImage.dataset.glaze = color;
+        finishLabel.textContent = finishes[color] + " · 3 Finishes";
+        heroImage.querySelector("img").alt =
+            "White and " + color + " ceramic vases with leafy stems and fresh oranges";
+        finishDots.forEach((button) => {
+            button.classList.toggle("active", button === dot);
+            button.setAttribute("aria-pressed", button === dot);
+        });
     });
-
 });
+
 // Count up when the statistics enter the viewport.
 const observer = new IntersectionObserver((entries) => {
   for (const entry of entries) {

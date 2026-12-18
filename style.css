@@ -1018,32 +1018,26 @@ header h1 em {
     max-height: none;
 }
 
-/* Vase Colour Effects */
-
-.hero-image::before,
-.hero-image::after {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    border-radius: 15%;
-    pointer-events: none;
-    backdrop-filter: hue-rotate(var(--hue, 0deg));
-    transition: backdrop-filter 0.4s ease;
+/* Keep the original peach photograph and tint only the two ceramic shapes. */
+.hero-image { isolation: isolate; }
+.hero-image img { object-fit: contain; }
+.glaze {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+[data-glaze="peach"] .glaze { display: none; }
+[data-glaze="sage"] { color: #71956a; --shine: #c4deaf; }
+[data-glaze="blue"] { color: #559cc6; --shine: #bde6fc; }
+.finish-dot { position: relative; }
+.finish-dot::after { content: ""; position: absolute; inset: -7px; }
+@media (max-width: 650px) {
+  .finish-selector { gap: 18px; flex-wrap: wrap; }
+  .finish-dot { width: 24px; height: 24px; }
 }
 
-.hero-image::before {
-    left: 68%;
-    top: 45%;
-    width: 10.4%;
-    height: 26.5%;
-}
-
-.hero-image::after {
-    left: 73.8%;
-    top: 79.3%;
-    width: 6.5%;
-    height: 16%;
-}
 /* Testimonials and motion */
 #reviews .review-copy {flex:1; text-align:center; font:1.1rem/1.55 Georgia,serif}
 #reviews { min-height: 12rem; }
@@ -1281,3 +1275,64 @@ details[open] summary:after {
     width: 100%;
   }
 }
+
+/* Shop introduction and two-row catalogue controls */
+.shop-page { --tangerine: #ff861e; --paper: #edf1f4; }
+.shop-page .pad { padding-inline: var(--pad); }
+.shop-banner { background: linear-gradient(#efebe5,#f5f2ed); padding-block: 24px; }
+.shop-banner img { max-height: 292px; mask-image: radial-gradient(ellipse 70% 70%, black 55%, transparent 100%); }
+.shop-banner h1 { margin-top: 14px; font-size: clamp(28px, 3vw, 36px); line-height: 1.38; }
+.shop-banner h1 span { color: #e16a13; }
+.shop-banner .soft { background: white; padding: 8px 12px; font-size: 10px; }
+.shop-filters {
+  display: grid;
+  grid-template-columns: 1fr 224px 178px;
+  align-items: center;
+  gap: 16px 12px;
+  padding-block: 24px;
+}
+.shop-filters label, .shop-filters small, #categories button {
+  font: 500 10px/1.4 Arial,sans-serif;
+  letter-spacing: .13em;
+  color: #5d6062;
+}
+#categories button { background: var(--paper); padding: 9px 15px; }
+#categories button:hover { background: #ffdfc5; color: #703406; }
+#categories button[aria-pressed=true] { background: var(--tangerine); color: #402000; font-weight: bold; }
+.shop-filters #search, .shop-filters #sort { padding: 9px 12px; font-size: 12px; max-width: none; }
+.shop-filters #search { background: #f7f8f9; }
+.sort-by, .price-range, .filter-summary { display: flex; gap: 12px; align-items: center; white-space: nowrap; }
+.price-range span { color: #be4d02; font-size: 12px; font-weight: bold; }
+#price { width: min(160px, 36vw); }
+.filter-summary { grid-column: 2/-1; justify-content: end; flex-wrap: wrap; }
+#only { vertical-align: middle; margin-right: 5px; }
+#results { border-left: 1px solid #ddd; padding-left: 12px; }
+@media (max-width: 1150px) {
+  .shop-filters { grid-template-columns: 1fr 1fr; }
+  #categories, .price-range, .filter-summary { grid-column: 1/-1; justify-content: start; }
+}
+@media (max-width: 600px) {
+  .shop-filters { grid-template-columns: minmax(0,1fr); }
+  .shop-banner img { max-height: 190px; margin: 18px auto 0; }
+  #categories button { padding: 12px; }
+  .shop-filters #search, .shop-filters #sort { font-size: 16px; }
+}
+
+/* Product photography, captions and studio callout */
+#grid article { border-radius: 6px; }
+#grid .productPic { height: 192px; padding: 0; align-items: center; }
+#grid .productPic img { max-height: 100%; }
+#grid small { color: #626468; font-size: 10px; letter-spacing: .14em; }
+#grid .productPic small { padding: 4px 8px; }
+#grid .productPic small:empty { display: none; }
+#grid .heart { width: 32px; height: 32px; font-size: 19px; right: 12px; top: 12px; }
+#grid h3 { font-size: 17px; letter-spacing: .055em; margin: 10px 0 5px; }
+#grid p { font-size: 13px; line-height: 1.55; margin: 0 0 18px; }
+#grid b { font: 21px Georgia,serif; }
+#grid .btn, #grid .soft { padding: 8px 12px; font-size: 10px; }
+#grid .btn, .shop-page .bg-citrus { background-color: var(--tangerine); color: #482200; }
+#grid .btn:hover { background: #a64000; color: white; }
+.shop-page .bg-citrus { background-color: #ff9e4c; }
+.shop-page .bg-citrus p { color: #492405; }
+.shop-page .bg-citrus .soft { background: white; color: #aa4708; padding: 9px 22px; }
+.shop-page .bg-citrus img { height: 248px; object-fit: contain; background: var(--paper); }
