@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Citra &amp; Co. | Sunlit Objects</title>
 <!-- Tailwind CSS -->
-<link rel="stylesheet" href="tailwind.css">
+<link rel="stylesheet" href="tailwind.css?v=20261218b">
 
 <!-- Custom CSS -->
-<link rel="stylesheet" href="style.css?v=20261218">
-<script src="products.js?v=20261218" defer></script>
+<link rel="stylesheet" href="style.css?v=20261218b">
+<script src="products.js?v=20261218b" defer></script>
 <script src="main.js" defer></script>
 <script src="home.js?v=20261218" defer></script>
 </head>
@@ -78,7 +78,7 @@
 </header>
   <main>
     <!-- 2. Signature collection -->
-    <section class="hero">
+    <section class="hero grid grid-cols-1 min-[651px]:grid-cols-[1fr_1fr] items-end">
       <div class="hero-copy">
         <p>Handmade ceramics, dried botanicals and warm citrus tones — curated pieces that bring the slow glow of a late afternoon into every room.</p>
         <p class="label">
@@ -134,18 +134,18 @@
     </section>
 
     <!-- 3. Statistics and testimonial -->
-    <section class="stats-bar" aria-label="Studio in numbers and customer review">
-      <dl class="stats">
-        <div>
+    <section class="stats-bar grid grid-cols-1 min-[651px]:grid-cols-[1fr_2fr]" aria-label="Studio in numbers and customer review">
+      <dl class="stats m-0 flex items-center justify-evenly gap-[0.6rem] py-[1.6rem] px-4 bg-[#f7f8f9]">
+        <div class="flex flex-col-reverse">
             <dt>Happy homes</dt>
             <dd id="homes">12k+</dd>
         </div>
-        <div>
+        <div class="flex flex-col-reverse">
             <dt>Handmade pieces</dt>
             <dd id="pieces">340</dd>
         </div>
     </dl>
-      <blockquote id="reviews" aria-label="Customer reviews">
+      <blockquote class="m-0 flex items-center justify-between gap-4" id="reviews" aria-label="Customer reviews">
         <button id="prev" aria-label="Previous review">←</button>
         <div class="review-copy">
           <span id="quote"></span>
@@ -156,9 +156,9 @@
     </section>
 
     <!-- 4. Collections -->
-    <section class="collections" id="collections" aria-label="Collections">
+    <section class="collections grid mt-8 grid-cols-1 min-[651px]:mt-16 min-[651px]:grid-cols-[1fr_1.1fr_1fr]" id="collections" aria-label="Collections">
       <img class="citrus" src="image/citrus.webp" alt="Arrangement of orange slices">
-      <article class="rituals">
+      <article class="rituals grid content-center gap-[0.7rem] text-center bg-[#f6f7f8]">
         <a id="collection" href="shop.html?cat=tableware">
           <h2 id="collectionTitle">Small Rituals</h2>
           <p id="caption"></p>
@@ -166,7 +166,7 @@
         </a>
         <div id="slides"></div>
       </article>
-      <article class="fresh">
+      <article class="fresh flex flex-col justify-between">
         <div class="flex items-center justify-between gap-2"><h2>Fresh picks</h2><small id="variety"></small></div>
         <img id="orange" src="image/orange.webp" alt="A ripe orange with a green leaf">
         <div class="flex gap-3">
@@ -176,40 +176,40 @@
       </article>
     </section>
     <!-- 5. Studio values -->
-    <section class="features" id="about">
-      <div>
+    <section class="features grid grid-cols-1 min-[651px]:grid-cols-3 min-[901px]:grid-cols-[1.8fr_repeat(3,1fr)] items-stretch gap-4 px-[var(--pad)] py-8 min-[651px]:py-14" id="about">
+      <div class="col-span-full min-[901px]:col-auto">
         <h2>Crafted slowly, <em>delivered warmly</em></h2>
         <p>Every order is wrapped in recycled paper and dried orange peel — a small, fragrant hello from our studio.</p>
         <i>Since 2019 · Kandy</i>
     </div>
-      <article>
+      <article class="grid place-content-center gap-2 p-4 text-center border border-[#dedbd7] rounded-[0.4rem] transition-transform duration-[250ms] hover:-translate-y-1.5">
         <h3>Free shipping</h3>
         <strong>$0</strong>
         <small>Orders over $80</small>
     </article>
-      <article>
+      <article class="grid place-content-center gap-2 p-4 text-center border border-[#dedbd7] rounded-[0.4rem] transition-transform duration-[250ms] hover:-translate-y-1.5">
         <h3>Handmade</h3>
         <strong>100%</strong>
         <small>Small-batch ceramics</small>
     </article>
-      <article>
+      <article class="grid place-content-center gap-2 p-4 text-center border border-[#dedbd7] rounded-[0.4rem] transition-transform duration-[250ms] hover:-translate-y-1.5">
         <h3>Easy returns</h3>
         <strong>30d</strong>
         <small>No questions asked</small>
     </article>
     </section>
     <!-- 6. Shop and featured product -->
-    <section class="shop" id="shop" aria-label="Shop the collection">
-      <figure>
+    <section class="shop grid grid-cols-2 min-[901px]:grid-cols-[1.1fr_0.85fr_1.45fr] gap-[0.6rem] min-[651px]:gap-4 py-8 px-[var(--pad)] bg-mist" id="shop" aria-label="Shop the collection">
+      <figure class="relative m-0 grid content-center">
         <figcaption>New</figcaption>
         <img src="image/bowl.webp" alt="Ceramic bowl filled with oranges">
         <button class="button pale" data-add="citrus-fruit-bowl">+ Add the bowl</button>
     </figure>
-      <figure>
+      <figure class="relative m-0 grid content-center">
         <figcaption>Botanicals</figcaption>
         <img src="image/stems.webp" alt="Small studio vessels with dried stems">
     </figure>
-      <article class="product">
+      <article class="product grid grid-cols-[1fr_2.5rem] col-span-full min-[901px]:col-auto gap-4 p-[1.4rem] rounded-[0.35rem] bg-white">
         <div>
             <div class="product-label">
                 <span>Studio pick</span>
@@ -235,7 +235,7 @@
           </button>
         </div>
       </div>
-      <div class="swatches" role="group" aria-label="Vase finishes">
+      <div class="swatches grid content-start gap-2 p-[0.35rem] border border-[#eee]" role="group" aria-label="Vase finishes">
         <button data-finish="Amber" aria-label="Amber" aria-pressed="true"></button>
         <button data-finish="Peach" aria-label="Peach" aria-pressed="false"></button>
         <button data-finish="Mist" aria-label="Mist" aria-pressed="false"></button>
@@ -245,7 +245,7 @@
       </article>
     </section>
     <!-- 7. Journal -->
-    <section class="journal" id="journal">
+    <section class="journal grid grid-cols-1 min-[651px]:grid-cols-[1.15fr_1fr_0.8fr] min-[651px]:gap-[1.6rem] pt-8 min-[651px]:pt-14 min-[651px]:pr-[var(--pad)] min-[651px]:pb-4" id="journal">
       <article class="editorial">
         <h2>Designing for<br>stillness</h2>
         <p>Our journal explores the small details that make a home feel restful — natural light, honest materials and the colour of ripe fruit.</p>
@@ -275,14 +275,14 @@
     </article>
     </section>
     <!-- 8. Studio and newsletter -->
-    <section class="visit" id="studio">
+    <section class="visit grid grid-cols-1 min-[651px]:grid-cols-[1fr_1.2fr] items-center gap-6 min-[651px]:gap-12 py-10 px-[var(--pad)]" id="studio">
       <div>
         <h2>Visit our studio</h2>
         <small>Open Thu – Sun · 10am – 6pm</small>
         <p>Come by for tea, browse seconds at studio prices, or book a private pottery session for two.</p>
         <a class="button" href="studio.html#booking">Book a visit</a>
     </div>
-      <div class="newsletter" id="contact">
+      <div class="newsletter bg-mist p-[1.6rem]" id="contact">
         <span class="label">The Citra letter</span>
         <h2>Seasonal notes, once a month</h2>
         <p>New collections, studio stories and 10% off your first order.</p>
