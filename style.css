@@ -1280,7 +1280,7 @@ details[open] summary:after {
 .shop-page { --tangerine: #ff861e; --paper: #edf1f4; }
 .shop-page .pad { padding-inline: var(--pad); }
 .shop-banner { background: linear-gradient(#efebe5,#f5f2ed); padding-block: 24px; }
-.shop-banner img { mix-blend-mode: multiply; max-height: 292px; }
+.shop-banner img { max-height: 292px; mask-image: radial-gradient(ellipse 70% 70%, black 55%, transparent 100%); }
 .shop-banner h1 { margin-top: 14px; font-size: clamp(28px, 3vw, 36px); line-height: 1.38; }
 .shop-banner h1 span { color: #e16a13; }
 .shop-banner .soft { background: white; padding: 8px 12px; font-size: 10px; }
@@ -1317,3 +1317,22 @@ details[open] summary:after {
   #categories button { padding: 12px; }
   .shop-filters #search, .shop-filters #sort { font-size: 16px; }
 }
+
+/* Product photography, captions and studio callout */
+#grid article { border-radius: 6px; }
+#grid .productPic { height: 192px; padding: 0; align-items: center; }
+#grid .productPic img { max-height: 100%; }
+#grid small { color: #626468; font-size: 10px; letter-spacing: .14em; }
+#grid .productPic small { padding: 4px 8px; }
+#grid .productPic small:empty { display: none; }
+#grid .heart { width: 32px; height: 32px; font-size: 19px; right: 12px; top: 12px; }
+#grid h3 { font-size: 17px; letter-spacing: .055em; margin: 10px 0 5px; }
+#grid p { font-size: 13px; line-height: 1.55; margin: 0 0 18px; }
+#grid b { font: 21px Georgia,serif; }
+#grid .btn, #grid .soft { padding: 8px 12px; font-size: 10px; }
+#grid .btn, .shop-page .bg-citrus { background-color: var(--tangerine); color: #482200; }
+#grid .btn:hover { background: #a64000; color: white; }
+.shop-page .bg-citrus { background-color: #ff9e4c; }
+.shop-page .bg-citrus p { color: #492405; }
+.shop-page .bg-citrus .soft { background: white; color: #aa4708; padding: 9px 22px; }
+.shop-page .bg-citrus img { height: 248px; object-fit: contain; background: var(--paper); }

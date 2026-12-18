@@ -14,7 +14,7 @@ for (const cat of categories) {
   const count = products.filter(
     (p) => cat === "all" || p.category === cat,
   ).length;
-  button.textContent = cat + " · " + count;
+  button.textContent = cat + " " + count;
   button.className = "soft";
   button.dataset.category = cat;
   button.onclick = () => {
@@ -71,7 +71,7 @@ function renderShop() {
         <img src="${p.image}" alt="${p.name}">${heart(p)}
       </div>
       <div class="p-5 flex flex-col grow">
-        <small>${highlight(p.category, query)} <span class="float-right accent">★ ${p.rating}</span></small>
+        <small>${highlight(p.category, query)} <span class="float-right accent">★ ${p.rating.toFixed(1)}</span></small>
         <h3 class="mt-4">${highlight(p.name, query)}</h3><p>${highlight(p.description, query)}</p>
         <div class="flex gap-2 items-center mt-auto"><b class="accent mr-auto">$${p.price}</b>
         <button class="soft" data-view="${p.id}">View</button><button class="btn" data-add="${p.id}">Add</button></div>
@@ -111,7 +111,7 @@ function showProduct(p) {
   modal.innerHTML = `<button data-close class="float-right" aria-label="Close">×</button>
     <div class="clear-both grid sm:grid-cols-2 items-center gap-6">
       <div class="productPic bg-mist relative flex justify-center items-center"><img src="${p.image}" alt="${p.name}">${heart(p)}</div>
-      <div><small>${p.category} · ★ ${p.rating}</small><h2>${p.name}</h2><b>$${p.price}</b>
+      <div><small>${p.category} · ★ ${p.rating.toFixed(1)}</small><h2>${p.name}</h2><b>$${p.price}</b>
       <p>${p.description}</p><p>${p.size} · ${p.material}</p>
       <div class="flex items-center gap-4 mb-4"><button class="soft" id="minus">−</button><span id="qty"></span><button class="soft" id="plus">+</button></div>
       <button class="btn" id="buy"></button></div></div>`;
