@@ -86,7 +86,7 @@
         </p>
         <h2>Our signature collection</h2>
         <!-- Hero Finish Selector -->
-<div class="finish-selector">
+<div class="finish-selector" role="group" aria-label="Ceramic finish">
 
     <button class="finish-dot peach active"
             data-color="peach"
@@ -106,18 +106,31 @@
             aria-pressed="false">
     </button>
 
-    <span id="finishLabel">Peach · 3 Finishes</span>
+    <span id="finishLabel" role="status">Peach · 3 Finishes</span>
 
 </div>
         <p>Each vessel is thrown by hand in small batches, glazed in soft mineral whites and peach clay. Pair them with seasonal stems for an effortless still life.</p>
         <a class="button" href="shop.html">Shop now</a>
       </div>
-      <div class="hero-image" id="heroImage">
-
-    <img src="image/hero.webp"
-         alt="Ceramic vases with leafy stems and fresh oranges">
-
-</div>
+      <div class="hero-image" id="heroImage" data-glaze="peach">
+        <img src="image/hero.webp" width="1235" height="771"
+             alt="White and peach ceramic vases with leafy stems and fresh oranges">
+        <!-- The viewBox follows the photo at every screen width. -->
+        <svg class="glaze" viewBox="0 0 600 374.575" aria-hidden="true">
+          <defs>
+            <linearGradient id="ceramic">
+              <stop stop-color="currentColor"/>
+              <stop offset=".4" stop-color="var(--shine)"/>
+              <stop offset="1" stop-color="currentColor"/>
+            </linearGradient>
+          </defs>
+          <rect x="407.5" y="174" width="62.5" height="94" rx="8" fill="url(#ceramic)"/>
+          <ellipse cx="438.75" cy="174.5" rx="31.25" ry="6" fill="currentColor"/>
+          <path d="M454 169L451 181" stroke="#576345" stroke-width="2" stroke-linecap="round"/>
+          <rect x="443" y="303" width="39" height="54" rx="8" fill="url(#ceramic)"/>
+          <ellipse cx="462.5" cy="303" rx="19.5" ry="5.8" fill="currentColor"/>
+        </svg>
+      </div>
     </section>
 
     <!-- 3. Statistics and testimonial -->

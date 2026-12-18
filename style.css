@@ -1018,32 +1018,26 @@ header h1 em {
     max-height: none;
 }
 
-/* Vase Colour Effects */
-
-.hero-image::before,
-.hero-image::after {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    border-radius: 15%;
-    pointer-events: none;
-    backdrop-filter: hue-rotate(var(--hue, 0deg));
-    transition: backdrop-filter 0.4s ease;
+/* Keep the original peach photograph and tint only the two ceramic shapes. */
+.hero-image { isolation: isolate; }
+.hero-image img { object-fit: contain; }
+.glaze {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+[data-glaze="peach"] .glaze { display: none; }
+[data-glaze="sage"] { color: #71956a; --shine: #c4deaf; }
+[data-glaze="blue"] { color: #559cc6; --shine: #bde6fc; }
+.finish-dot { position: relative; }
+.finish-dot::after { content: ""; position: absolute; inset: -7px; }
+@media (max-width: 650px) {
+  .finish-selector { gap: 18px; flex-wrap: wrap; }
+  .finish-dot { width: 24px; height: 24px; }
 }
 
-.hero-image::before {
-    left: 68%;
-    top: 45%;
-    width: 10.4%;
-    height: 26.5%;
-}
-
-.hero-image::after {
-    left: 73.8%;
-    top: 79.3%;
-    width: 6.5%;
-    height: 16%;
-}
 /* Testimonials and motion */
 #reviews .review-copy {flex:1; text-align:center; font:1.1rem/1.55 Georgia,serif}
 #reviews { min-height: 12rem; }
